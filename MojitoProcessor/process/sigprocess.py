@@ -754,7 +754,8 @@ def process_pipeline(
         - ``kaiser_window`` (float): Kaiser window beta parameter (default: 31.0)
     trim_kwargs : dict, optional
         Trimming parameters. Omit (or pass ``None``) to skip trimming. Keys:
-        - ``fraction`` (float): Fraction to trim from each end (default: 0.0)
+        - ``fraction`` (float): Total fraction of data to trim, split equally
+          between both ends (default: 0.0)
     truncate_kwargs : dict, optional
         Segmentation parameters. Keys:
         - ``days`` (float): Segment length in days (default: 4.0)
@@ -945,8 +946,9 @@ def process_pipeline(
     # ------------------------------------------------------------------ #
     sp.trim(fraction=trim_fraction)
     logger.info(
-        "Step 4/5 | Trim: %.2f%% from each end → %d samples (%.2f days)",
-        trim_fraction,
+        "Step 4/5 | Trim: %.2f%% in total (%.2f%% from each end) → %d samples (%.2f days)",
+        100 * trim_fraction,
+        50 * trim_fraction,
         sp.N,
         sp.T / 86400,
     )
